@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Allyson UCLA asia trip</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:14px/1.35 system-ui,-apple-system,Roboto,sans-serif;background:#F7F7F4;color:#16181D;display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;border:1px solid #C9CCD4;background:#fff;border-radius:10px;padding:0 12px;font-weight:600}
+button.on{background:#16181D;border-color:#16181D;color:#fff}
+button.go{background:#1F4FBF;border-color:#1F4FBF;color:#fff}
+header{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 8px 6px}
+header h1{font-size:17px;margin:0 auto 0 0}
+#banner{display:none;margin:0 8px 6px;text-align:left;background:#FFF0C2;border-color:#B08900;min-height:36px;padding:6px 10px}
+#banner.bad{background:#FFD6D6;border-color:#A11}
+#scroll{flex:1;min-height:0;overflow:auto;background:#fff;touch-action:pan-x pan-y;overscroll-behavior:contain}
+#grid{display:flex;width:max-content}
+#times{position:sticky;left:0;z-index:3;background:#fff;width:34px;flex:none}
+.corner,.dh{position:sticky;top:0;height:66px;background:#fff;border-bottom:1px solid #C9CCD4;z-index:2}
+.dh{display:block;width:100%;border-width:0 0 1px;border-radius:0;padding:3px 1px;text-align:center;overflow:hidden;line-height:1.2}
+.dh small{display:block;font-size:10px;color:#545A69}.dh b{font-size:18px;display:block}.dh span{display:block;font-size:10px;overflow-wrap:anywhere}
+.tl{font-size:10px;color:#545A69;text-align:right;padding-right:4px}
+.col{flex:none;border-left:1px solid #E4E6EB}
+.body{position:relative;cursor:copy}
+.ev{position:absolute;min-height:0;border-radius:5px;padding:1px 3px;overflow:hidden;text-align:left;display:block;border:1px solid transparent;font-size:11px;line-height:13px;font-weight:600;overflow-wrap:anywhere}
+.ev i{display:block;font-style:normal;font-weight:400;font-size:10px}
+.ev.clash{border:3px solid #C00}
+.flight{background:#1F4FBF;color:#fff}.airport{background:#9DB6F0;color:#0B1F55}.transit{background:#DEE1E8;color:#262B3A}.arrive{background:#F6C6D8;color:#4A0E24}.food{background:#FFD9A8;color:#4A2A00}.sight{background:#BDE7D8;color:#06382A}.rest{background:#DCD3F7;color:#2A1C66}
+#sheet{display:none;position:fixed;z-index:10;left:0;right:0;bottom:0;max-height:85%;overflow:auto;background:#F7F7F4;border-top:2px solid #16181D;border-radius:16px 16px 0 0;padding:14px 14px 20px}
+@media(min-width:800px){#sheet{left:auto;right:16px;bottom:16px;width:400px;border:2px solid #16181D;border-radius:16px}}
+#sheet h2{margin:0 0 8px;font-size:18px}
+label{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:600;min-width:0}
+input,select{height:42px;width:100%;min-width:0;border:1px solid #9AA0AE;border-radius:8px;background:#fff;padding:0 8px;font-size:16px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.row{display:flex;gap:8px;margin-top:10px}.row button{flex:1}
+.check{flex-direction:row;align-items:center;gap:10px;font-size:14px;min-height:40px}.check input{width:22px;height:22px}
+.ev.drag{touch-action:none}
+.ev{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.ev.src{opacity:.35}
+#ghost{position:fixed;z-index:9;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.35);outline:2px solid #16181D}
+textarea{width:100%;min-height:72px;border:1px solid #9AA0AE;border-radius:8px;background:#fff;padding:8px;font:inherit;font-size:16px;resize:vertical}
+.note{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;border:1px solid #C9CCD4;border-radius:8px;padding:8px 10px;margin-top:8px}
+#toast button{min-height:32px;margin-left:10px;color:#16181D}
+.err{color:#A00;font-weight:600;margin-top:8px}
+a.link{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:8px;border-radius:10px;background:#fff;border:1px solid #1F4FBF;color:#1F4FBF;font-weight:600;text-decoration:none;overflow-wrap:anywhere;padding:4px 10px}
+#toast{position:fixed;left:8px;right:8px;bottom:8px;z-index:11;background:#16181D;color:#fff;border-radius:10px;padding:10px 12px;display:none}
+#signin{display:none;position:fixed;inset:0;z-index:20;background:#F7F7F4;align-items:center;justify-content:center;padding:16px}
+#signin form{width:100%;max-width:360px;background:#fff;border:1px solid #C9CCD4;border-radius:16px;padding:20px}
+#signin h2{margin:0 0 6px;font-size:20px}#signin p{margin:0 0 12px;color:#545A69}
+#signin button{width:100%;margin-top:10px}#signin .err{min-height:1em}
+#signin .sent{display:none}
+header a.hl{display:flex;align-items:center;min-height:40px;padding:0 10px;border:1px solid #C9CCD4;border-radius:10px;background:#fff;color:#16181D;font-weight:600;text-decoration:none}
+#out{display:none}
+</style>
+</head>
+<body>
+<header><h1>Allyson UCLA asia trip</h1><button data-v="7">Week</button><button data-v="3">3 days</button><button data-v="1">Day</button><button class="go" id="add">+ Add</button><button id="out" type="button">Sign out</button></header>
+<button id="banner"></button>
+<div id="scroll"><div id="grid"></div></div>
+<div id="signin"><form id="signform" novalidate>
+<h2>Sign in</h2>
+<div class="ask"><p>Enter your email. We'll send you a sign-in link.</p>
+<label>Email<input id="em" type="email" autocomplete="email" inputmode="email" autocapitalize="off" required></label>
+<button class="go" id="send" type="submit">Email me a sign-in link</button></div>
+<div class="sent"><p id="sentmsg"></p>
+<label>Or type the code from the email<input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10"></label>
+<button class="go" id="verify" type="button">Sign in with code</button>
+<button id="again" type="button">Use a different email</button></div>
+<div class="err" id="signerr" role="alert"></div>
+</form></div>
+<div id="sheet"></div><div id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
+<script>
+// ---- logic (pure, no DOM) ----
+const TZ={'Los Angeles':-7,'Hong Kong':8,'Shenzhen':8,'Taipei':8,'Tokyo':9,'Beijing':8,'Chongqing':8,'Chengdu':8,'Shanghai':8,'Seoul':9,'Singapore':8};
+const MAINLAND=['Shenzhen','Beijing','Chongqing','Chengdu','Shanghai'];
+const SHORT={'Los Angeles':'LA','Taipei':'TPE','Tokyo':'TYO','Beijing':'BJ','Chongqing':'CKG','Chengdu':'CD','Shanghai':'SHA','Hong Kong':'HK','Shenzhen':'SZ','Seoul':'SEL','Singapore':'SIN','Land Los Angeles':'Land LA'};
+const KIND={sight:'Do',food:'Food',transit:'Travel',rest:'Stay / people',airport:'Airport',arrive:'Arrival'};
+const mins=t=>{const m=/^(\d{1,2}):(\d\d)$/.exec(t||'');return m&&+m[1]<25?+m[1]*60+ +m[2]:null};
+const isDate=d=>/^\d{4}-\d\d-\d\d(@home)?$/.test(d||'');
+const dayNum=d=>Date.parse(d.slice(0,10)+'T00:00:00Z')/864e5;
+const dateOf=n=>new Date(n*864e5).toISOString().slice(0,10);
+const eastbound=f=>(TZ[f.to]??0)-(TZ[f.from]??0)<=-12;
+const hhmm=m=>{m=((Math.round(m)%1440)+1440)%1440;return String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const clock=m=>{m=((Math.round(m)%1440)+1440)%1440;const h=m/60|0;return (h%12||12)+':'+String(m%60).padStart(2,'0')+(h<12?' AM':' PM')};
+const valid=x=>x&&isDate(x.date)&&mins(x.start)!=null&&mins(x.end)!=null&&(x.type!=='flight'||isDate(x.endDate));
+function columns(items){
+  let lo=dayNum('2027-03-18'),hi=dayNum('2027-04-02');
+  const home=new Set();
+  for(const x of items){const a=dayNum(x.date);lo=Math.min(lo,a-(x.type==='flight'?1:0));hi=Math.max(hi,a);
+    if(x.date.endsWith('@home'))home.add(x.date);
+    if(x.type==='flight'){if(eastbound(x))home.add(x.endDate.slice(0,10)+'@home');else hi=Math.max(hi,dayNum(x.endDate))}}
+  hi=Math.min(hi,lo+60);
+  const cols=[];
+  for(let n=lo;n<=hi;n++){const d=dateOf(n);cols.push(d);if(home.has(d+'@home'))cols.push(d+'@home')}
+  return cols;
+}
+function layout(items){
+  items=items.filter(valid);
+  const cols=columns(items),idx=k=>cols.indexOf(k);
+  const fixed=[],move=[],lost=[],bad=[];
+  for(const x of items){
+    if(x.type==='flight'){
+      const a=idx(x.date),b=idx(eastbound(x)?x.endDate.slice(0,10)+'@home':x.endDate);
+      const s=a*1440+mins(x.start),e=b*1440+mins(x.end);
+      if(a<0||b<0||e<=s){bad.push(x);continue}
+      const add=(part,p,q,cat,title)=>{if(q>p&&q>0)fixed.push({item:x,part,s:p,e:q,cat,title,id:x.id+':'+part,fixed:true})};
+      const air=+x.airport||0,r1=+x.ride1||0,arr=+x.arrival||0,r2=+x.ride2||0;
+      add('ride1',s-air-r1,s-air,'transit','To '+x.from+' airport');
+      add('airport',s-air,s,'airport','At '+x.from+' airport');
+      add('flight',s,e,'flight',x.title);
+      add('arrival',e,e+arr,'arrive',x.arriveTitle||(MAINLAND.includes(x.from)&&MAINLAND.includes(x.to)?'Bags + exit':'Immigration + bags'));
+      add('ride2',e+arr,e+arr+r2,'transit',x.rideTo||'Travel to hotel');
+    }else{
+      const c=idx(x.date),a=mins(x.start);let b=mins(x.end);if(b<=a)b+=1440;
+      if(c<0){lost.push(x);continue}
+      const o={item:x,s:c*1440+a,e:c*1440+b,cat:KIND[x.cat]?x.cat:'sight',title:x.title,id:x.id,fixed:!!x.locked};
+      (o.fixed?fixed:move).push(o);
+    }
+  }
+  const hit=(p,q)=>p.s<q.e&&q.s<p.e;
+  const clashes=[];
+  fixed.sort((p,q)=>p.s-q.s);
+  fixed.forEach((p,i)=>fixed.slice(i+1).forEach(q=>{if(hit(p,q)){p.clash=q.clash=true;clashes.push([p,q])}}));
+  const placed=fixed.slice(),moved=[];
+  move.sort((p,q)=>p.s-q.s||(q.item.updated||0)-(p.item.updated||0));
+  for(const o of move){
+    const dur=o.e-o.s;let t=o.s,h;
+    while((h=placed.find(p=>t<p.e&&p.s<t+dur)))t=h.e;
+    if(Math.floor(t/1440)!==Math.floor(o.s/1440)){lost.push(o.item);continue}
+    if(t!==o.s){o.from=o.s;o.s=t;o.e=t+dur;moved.push(o)}
+    placed.push(o);
+  }
+  return {cols,blocks:placed,moved,lost,bad,clashes};
+}
+const span=x=>{let d=mins(x.end)-mins(x.start);return d<=0?d+1440:d};
+// Work out what changes when a plan is dragged to a new day and time.
+function dropPlan(items,id,key,m,now){
+  const L=layout(items),c=L.cols.indexOf(key),x=items.find(i=>i.id===id);
+  const movable=L.blocks.filter(o=>!o.fixed&&o.id!==id&&Math.floor(o.s/1440)===c);
+  let t=c*1440+m;
+  const under=movable.find(o=>o.s<t&&t<o.e);
+  if(under&&t<(under.s+under.e)/2)t=under.s;
+  const changes=[{...x,date:key,start:hhmm(t),end:hhmm(t+span(x)),updated:now}];
+  for(const o of movable)if(o.s>=t&&c*1440+mins(o.item.start)<t)changes.push({...o.item,start:hhmm(o.s),end:hhmm(o.s+span(o.item))});
+  const next=items.map(i=>changes.find(n=>n.id===i.id)||i),after=layout(next),mine=after.blocks.find(o=>o.id===id);
+  const noRoom=!mine||after.lost.length>L.lost.length||after.clashes.length>L.clashes.length;
+  return {changes,after,noRoom,wanted:t,got:mine&&mine.s};
+}
+function cityFor(key,items,over){
+  if(over[key])return over[key];
+  const fl=items.filter(x=>x.type==='flight'&&valid(x)).sort((a,b)=>a.date.localeCompare(b.date)||mins(a.start)-mins(b.start));
+  if(!fl.length)return '';
+  if(key.endsWith('@home'))return 'Land '+((fl.find(f=>eastbound(f)&&f.endDate.slice(0,10)+'@home'===key)||{}).to||'home');
+  const dep=fl.filter(f=>f.date===key);
+  if(dep.length)return dep[0].from+' → '+dep[dep.length-1].to;
+  let city=fl[0].from;for(const f of fl)if(f.date<key)city=f.to;
+  return city;
+}
+// ---- app ----
+if(typeof document!=='undefined')(()=>{
+const $=s=>document.querySelector(s),scroll=$('#scroll'),grid=$('#grid'),sheet=$('#sheet');
+const el=(tag,props,...kids)=>{const n=Object.assign(document.createElement(tag),props||{});n.append(...kids.filter(k=>k!=null&&k!==false));return n};
+let items=[],over={},db=null,view=7,colW=0,hourH=44,L=null,first=true,ready=false;
+const baseW=()=>Math.max(36,(scroll.clientWidth-34)/view);
+const label=k=>{const d=new Date(k.slice(0,10)+'T00:00:00Z');return {w:d.toLocaleDateString('en-US',{weekday:'short',timeZone:'UTC'}),d:d.getUTCDate(),m:d.toLocaleDateString('en-US',{month:'short',timeZone:'UTC'})}};
+const colName=k=>{const l=label(k);return l.w+' '+l.m+' '+l.d+(k.endsWith('@home')?' (landing)':'')};
+let toastT;const toast=(t,undo)=>{const n=$('#toast');n.textContent=t;if(undo)n.append(el('button',{type:'button',onclick:()=>{n.style.display='none';undo()}},'Undo'));n.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>n.style.display='none',undo?10000:6000)};
+let drag=null,justDragged=0;
+
+function render(){
+  if(drag&&drag.on){drag.dirty=true;return}
+  L=layout(items);
+  const w=colW||baseW(),H=24*hourH,narrow=w<80;
+  const times=el('div',{id:'times'},el('div',{className:'corner'}));
+  for(let h=0;h<24;h++){const t=el('div',{className:'tl'},(h%12||12)+(h<12?'a':'p'));t.style.height=hourH+'px';times.append(t)}
+  grid.replaceChildren(times);
+  L.cols.forEach((key,i)=>{
+    const l=label(key),city=cityFor(key,items,over);
+    const head=el('button',{className:'dh',title:'Change city'},el('small',null,l.w+' · '+l.m),el('b',null,String(l.d)),el('span',null,narrow?city.split(' → ').map(c=>SHORT[c]||c).join(' → '):city));
+    head.onclick=()=>cityForm(key,city);
+    const body=el('div',{className:'body'});body.style.height=H+'px';
+    body.style.background=`repeating-linear-gradient(#E4E6EB 0 1px,transparent 1px ${hourH}px)`;
+    body.dataset.key=key;
+    body.onclick=e=>{if(e.target!==body||Date.now()-justDragged<400)return;const m=Math.min(1380,Math.floor((e.clientY-body.getBoundingClientRect().top)/hourH*2)*30);eventForm(null,{date:key,start:hhmm(m),end:hhmm(m+60)})};
+    const a=i*1440,b=a+1440;
+    for(const o of L.blocks){
+      if(o.e<=a||o.s>=b)continue;
+      const top=(Math.max(o.s,a)-a)/60*hourH,ht=Math.max((Math.min(o.e,b)-Math.max(o.s,a))/60*hourH-1,10);
+      const note=noteOf(o);
+      const n=el('button',{className:'ev '+o.cat+(o.clash?' clash':'')},(o.from!=null?'↓ ':'')+o.title+(note?' ✎':'')+(o.item.link&&o.part!=='airport'&&o.part!=='ride1'&&o.part!=='ride2'&&o.part!=='arrival'?' ↗':''),ht>30&&!narrow?el('i',null,clock(o.s)+' – '+clock(o.e)):null,ht>56&&!narrow&&note?el('i',null,note):null);
+      Object.assign(n.style,{top:top+'px',height:ht+'px',left:'1px',right:'1px'});
+      if(narrow){n.style.fontSize='9px';n.style.lineHeight='11px';n.style.padding='0 1px'}
+      if(o.clash){const mate=L.clashes.find(c=>c[1]===o);n.style.left=mate?'50%':'1px';n.style.right=mate?'1px':'50%'}
+      n.setAttribute('aria-label',o.title+', '+colName(key)+', '+clock(o.s)+' to '+clock(o.e));
+      n.onclick=()=>{if(Date.now()-justDragged<400)return;detail(o)};
+      if(o.item.type!=='flight')draggable(n,o);
+      body.append(n);
+    }
+    const col=el('div',{className:'col'},head,body);col.style.width=w+'px';grid.append(col);
+  });
+  const b=$('#banner'),msgs=[];
+  if(L.clashes.length)msgs.push(L.clashes.length+' overlap between fixed items');
+  if(L.bad.length)msgs.push(L.bad.length+' flight with bad times');
+  if(L.lost.length)msgs.push(L.lost.length+' did not fit');
+  if(L.moved.length)msgs.push(L.moved.length+' moved to make room');
+  b.textContent=msgs.join(' · ')+' — tap to see';b.style.display=msgs.length?'block':'none';
+  b.className=L.clashes.length||L.bad.length||L.lost.length?'bad':'';
+  document.querySelectorAll('[data-v]').forEach(x=>x.className=!colW&&+x.dataset.v===view?'on':'');
+  if(ready)settle();
+  if(first&&ready){first=false;scroll.scrollTop=hourH*10;scroll.scrollLeft=w*Math.max(0,L.cols.indexOf('2027-03-18'))}
+}
+// Save plans that were pushed later at their new times, so the notice clears.
+const settled=new Set();
+function settle(){
+  if(!db||!ready)return;
+  for(const o of L.moved){const x=o.item,k=x.id+'@'+hhmm(o.s);if(settled.has(k))continue;settled.add(k);
+    const {id,...data}=x;write(id,{...data,start:hhmm(o.s),end:hhmm(o.s+span(x))})}
+}
+const safeUrl=u=>{u=(u||'').trim();if(!u)return '';if(!/^https?:\/\//i.test(u))u='https://'+u;try{const p=new URL(u);return /^https?:$/.test(p.protocol)?p.href:''}catch(e){return ''}};
+const linkLabel=u=>/google\.[^/]+\/maps|maps\.app\.goo\.gl|goo\.gl\/maps/.test(u)?'Open in Google Maps':'Open link';
+const noteOf=o=>(o.item.type==='flight'&&o.part!=='flight'?(o.item.partNotes||{})[o.part]:o.item.notes)||'';
+function draggable(n,o){
+  n.addEventListener('contextmenu',e=>e.preventDefault());
+  n.addEventListener('mousedown',e=>{if(e.button!==0||drag||Date.now()-lastTouch<800)return;e.preventDefault();
+    start(n,o,e.clientX,e.clientY);
+    const mv=ev=>{if(!drag)return;if(!drag.on&&Math.hypot(ev.clientX-drag.x,ev.clientY-drag.y)<6)return;lift();move(ev.clientX,ev.clientY)};
+    const up=()=>{removeEventListener('mousemove',mv);removeEventListener('mouseup',up);finish()};
+    addEventListener('mousemove',mv);addEventListener('mouseup',up)});
+  // touch: press and hold to pick up, so a normal swipe still scrolls
+  n.addEventListener('touchstart',e=>{lastTouch=Date.now();if(e.touches.length!==1)return cancel();
+    start(n,o,e.touches[0].clientX,e.touches[0].clientY);
+    drag.timer=setTimeout(()=>{lift();if(navigator.vibrate)navigator.vibrate(20);move(drag.x,drag.y)},350)},{passive:true});
+  n.addEventListener('touchmove',e=>{if(!drag)return;const p=e.touches[0];if(e.touches.length!==1)return cancel();
+    if(!drag.on){if(Math.hypot(p.clientX-drag.x,p.clientY-drag.y)>10)cancel();return}
+    e.preventDefault();move(p.clientX,p.clientY)},{passive:false});
+  n.addEventListener('touchend',e=>{lastTouch=Date.now();if(drag&&drag.on)e.preventDefault();finish()});
+  n.addEventListener('touchcancel',cancel);
+}
+let lastTouch=0;
+function start(n,o,x,y){drag={n,o,x,y,dy:y-n.getBoundingClientRect().top,on:false,to:null}}
+function lift(){
+  if(!drag||drag.on)return;
+  drag.on=true;const r=drag.n.getBoundingClientRect(),g=drag.n.cloneNode(true);
+  g.id='ghost';Object.assign(g.style,{width:r.width+'px',height:r.height+'px',left:r.left+'px',top:r.top+'px',right:'auto'});
+  document.body.append(g);drag.g=g;drag.n.classList.add('src');
+  drag.auto=setInterval(()=>{if(!drag||drag.px==null)return;const s=scroll.getBoundingClientRect(),dx=drag.px>s.right-28?12:drag.px<s.left+60?-12:0,dy=drag.py>s.bottom-40?12:drag.py<s.top+90?-12:0;
+    if(dx||dy){scroll.scrollBy(dx,dy);move(drag.px,drag.py)}},30);
+}
+function move(x,y){
+  if(!drag||!drag.on)return;drag.px=x;drag.py=y;
+  const bodies=[...grid.querySelectorAll('.body')];
+  const body=bodies.find(b=>{const r=b.getBoundingClientRect();return x>=r.left&&x<r.right});
+  if(!body){drag.to=null;return}
+  const r=body.getBoundingClientRect();
+  const m=Math.max(0,Math.min(1425,Math.round((y-drag.dy-r.top)/hourH*4)*15));
+  drag.to={key:body.dataset.key,m};
+  Object.assign(drag.g.style,{left:r.left+1+'px',width:r.width-2+'px',top:r.top+m/60*hourH+'px'});
+  drag.g.firstChild.textContent=clock(m)+' '+drag.o.title;
+}
+function end(){
+  const d=drag;drag=null;if(!d)return null;
+  clearTimeout(d.timer);clearInterval(d.auto);if(d.g)d.g.remove();d.n.classList.remove('src');
+  if(d.on)justDragged=Date.now();
+  return d;
+}
+function cancel(){const d=end();if(d&&d.dirty)render()}
+async function finish(){
+  const d=end();if(!d||!d.on)return;if(d.dirty)render();
+  const x=d.o.item;
+  if(!d.to)return;
+  if(x.locked)return toast('This one has a fixed time. Use Edit to change it.');
+  if(d.to.key===L.cols[Math.floor(d.o.s/1440)]&&d.to.m===d.o.s%1440)return;
+  const p=dropPlan(items,x.id,d.to.key,d.to.m,Date.now());
+  if(p.noRoom)return toast('No room there. Nothing was moved.');
+  const old=p.changes.map(c=>items.find(i=>i.id===c.id));
+  const save=list=>list.forEach(({id,...data})=>write(id,data));
+  save(p.changes);
+  const pushed=p.after.moved.filter(o=>o.id!==x.id).length;
+  const msg=(p.got!==p.wanted?'Placed at '+clock(p.got)+' because something fixed is there':'Moved to '+clock(p.got))+(pushed?'. '+pushed+' pushed later':'');
+  toast(msg,()=>save(old));
+}
+const open=(...kids)=>{sheet.replaceChildren(...kids);sheet.style.display='block';sheet.scrollTop=0};
+const close=()=>sheet.style.display='none';
+const btn=(t,fn,cls)=>el('button',{type:'button',className:cls||'',onclick:fn},t);
+function report(){
+  const line=(t,x,fn)=>{const b=btn(t,fn);Object.assign(b.style,{display:'block',width:'100%',textAlign:'left',marginBottom:'6px',height:'auto',padding:'8px 10px'});return b};
+  open(el('h2',null,'Check these'),
+    ...L.clashes.map(([p,q])=>line('Overlap: '+p.title+' and '+q.title+' ('+colName(L.cols[Math.floor(q.s/1440)])+')',p,()=>detail(q))),
+    ...L.bad.map(x=>line('Bad times: '+x.title,x,()=>flightForm(x))),
+    ...L.lost.map(x=>line('Did not fit: '+x.title+' ('+x.date+' '+x.start+')',x,()=>eventForm(x))),
+    ...L.moved.map(o=>line(o.title+': '+colName(L.cols[Math.floor(o.s/1440)])+', '+clock(o.from)+' → '+clock(o.s),o,()=>detail(o))),
+    el('div',{className:'row'},btn('Close',close)));
+}
+function detail(o){
+  const x=o.item,flight=x.type==='flight';
+  let extra='';
+  if(flight&&o.part==='flight'){const d=(dayNum(x.endDate)*1440+mins(x.end)-(TZ[x.to]??0)*60)-(dayNum(x.date)*1440+mins(x.start)-(TZ[x.from]??0)*60);extra='Flight time '+Math.floor(d/60)+' h '+(d%60)+' min'}
+  else if(flight)extra='Moves with '+x.title;
+  else if(o.from!=null)extra='Moved from '+clock(o.from)+' to make room';
+  else if(x.locked)extra='Fixed time';
+  let sure=false;
+  const del=btn(flight?'Delete flight':'Delete',()=>{if(!sure){sure=true;del.textContent='Tap again';return}close();write(x.id,null)});
+  open(el('h2',null,o.title),el('div',null,colName(L.cols[Math.max(0,Math.floor(o.s/1440))])+', '+clock(o.s)+' – '+clock(o.e)+(o.e-o.s>=1440||Math.floor(o.s/1440)!==Math.floor((o.e-1)/1440)?' ('+colName(L.cols[Math.min(L.cols.length-1,Math.floor((o.e-1)/1440))])+')':'')),el('div',null,extra),
+    noteOf(o)?el('div',{className:'note'},noteOf(o)):null,
+    safeUrl(x.link)&&(!flight||o.part==='flight')?el('a',{className:'link',href:safeUrl(x.link),target:'_blank',rel:'noopener'},linkLabel(safeUrl(x.link))):null,
+    el('div',{className:'row'},btn(flight&&o.part!=='flight'?'Edit flight':'Edit',()=>flight?flightForm(x):eventForm(x),'go'),flight&&o.part!=='flight'?btn('Note',()=>noteForm(o)):null,del,btn('Close',close)));
+}
+async function write(id,data){
+  if(!db)return toast('Not saved: sign in first.');
+  try{const ref=db.doc('items/'+id);data?await ref.set(data):await ref.delete()}
+  catch(e){toast('Not saved. Check your connection and try again.')}
+}
+const field=(t,props,opts)=>{const i=el(opts?'select':'input');if(opts)opts.forEach(([v,n])=>i.append(el('option',{value:v},n)));Object.assign(i,props);const l=el('label',null,t,i);l.input=i;return l};
+const newId=()=>'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function trySave(item,err){
+  if(!ready)return err.textContent='Still loading. Try again in a moment.';
+  const id=item.id,rest=items.filter(x=>x.id!==id),after=layout([...rest,item]),before=layout(items);
+  if(after.bad.some(x=>x.id===id))return err.textContent='The arrival must be after the departure.';
+  if(after.lost.some(x=>x.id===id))return err.textContent='No room left that day for this. Try an earlier time or a shorter one.';
+  const c=after.clashes.find(p=>p.some(o=>o.item.id===id));
+  if(c){const o=c.find(o=>o.item.id!==id)||c[0];return err.textContent='Not saved: it overlaps “'+o.title+'”, which is fixed.'}
+  const was=new Map(before.blocks.map(o=>[o.id,before.cols[Math.floor(o.s/1440)]+hhmm(o.s)]));
+  const shifted=after.blocks.filter(o=>was.has(o.id)&&o.item.id!==id&&!o.fixed&&was.get(o.id)!==after.cols[Math.floor(o.s/1440)]+hhmm(o.s)).map(o=>o.title+' → '+clock(o.s));
+  const mine=after.moved.find(o=>o.id===id);if(mine)shifted.unshift(mine.title+' → '+clock(mine.s));
+  const dropped=after.lost.filter(x=>!before.lost.some(y=>y.id===x.id)).map(x=>x.title+' no longer fits');
+  const {id:_,...data}=item;close();write(id,data);
+  if(shifted.length||dropped.length)toast('Adjusted: '+[...shifted,...dropped].join(', '));
+}
+const linkField=v=>{const l=field('Link (Google Maps or any web page)',{type:'url',value:v||'',placeholder:'https://maps.app.goo.gl/…',inputMode:'url',autocapitalize:'off'});l.style.marginTop='8px';return l};
+const noteField=v=>{const t=el('textarea',{value:v||'',maxLength:2000,placeholder:'Address, location, booking ideas, anything to remember'});const l=el('label',null,'Notes',t);l.input=t;return l};
+function noteForm(o){
+  const x=items.find(i=>i.id===o.item.id)||o.item,f=noteField((x.partNotes||{})[o.part]);
+  open(el('h2',null,'Note: '+o.title),f,el('div',{className:'row'},btn('Save',()=>{if(!ready)return;close();const {id,...data}=items.find(i=>i.id===x.id)||x;write(id,{...data,partNotes:{...(data.partNotes||{}),[o.part]:f.input.value.trim()}})},'go'),btn('Cancel',close)));
+}
+function eventForm(x,pre){
+  const d=x||pre||{date:'2027-03-20',start:'09:00',end:'10:00'};
+  const cols=L.cols.includes(d.date)?L.cols:[d.date,...L.cols];
+  const name=field('What',{value:d.title||'',placeholder:'Dinner, museum, train'});
+  const date=field('Day',{value:d.date},cols.map(k=>[k,colName(k)]));
+  const cat=field('Type',{value:d.cat||'sight'},['sight','food','transit','rest','arrive','airport'].map(k=>[k,KIND[k]]));
+  const s=field('Starts',{type:'time',value:d.start}),e=field('Ends',{type:'time',value:d.end});
+  const lock=el('input',{type:'checkbox',checked:!!d.locked}),err=el('div',{className:'err'});
+  const flightBtn=x?null:btn('Add a flight instead',()=>flightForm(null,d.date.slice(0,10)));
+  name.style.marginBottom='8px';
+  const notes=noteField(d.notes),link=linkField(d.link);
+  open(el('h2',null,x?'Edit':'New plan'),name,el('div',{className:'two'},date,cat,s,e),notes,link,el('label',{className:'check'},lock,'Fixed time (never push)'),err,
+    el('div',{className:'row'},btn('Save',()=>{if(!s.input.value||!e.input.value)return err.textContent='Add a start and end time.';
+      trySave({id:x?x.id:newId(),type:'event',title:name.input.value.trim()||'New plan',cat:cat.input.value,date:date.input.value,start:s.input.value,end:e.input.value,locked:lock.checked,notes:notes.input.value.trim(),link:safeUrl(link.input.value),updated:x&&x.date===date.input.value&&x.start===s.input.value?x.updated||0:Date.now()},err)},'go'),flightBtn,btn('Cancel',close)));
+}
+function flightForm(x,day){
+  const d=x||{date:day||'2027-03-20',endDate:day||'2027-03-20',start:'09:00',end:'12:00',from:'Shenzhen',to:'Chongqing',ride1:60,airport:120,arrival:45,ride2:45,rideTo:'Travel to hotel'};
+  const cities=Object.keys(TZ).map(c=>[c,c]);
+  const name=field('Flight name',{value:d.title||'',placeholder:'Optional, e.g. airline and number'});
+  const from=field('From',{value:d.from},cities),to=field('To',{value:d.to},cities);
+  const dd=field('Departs (local date)',{type:'date',value:d.date}),dt=field('Time',{type:'time',value:d.start});
+  const ad=field('Arrives (local date)',{type:'date',value:d.endDate}),at=field('Time',{type:'time',value:d.end});
+  const num=(t,v)=>field(t+' (min)',{type:'number',min:0,max:600,step:5,value:v});
+  const r1=num('Ride to airport',d.ride1),air=num('At airport',d.airport),arr=num('Immigration + bags',d.arrival),r2=num('Ride after',d.ride2);
+  const intl=c=>({'Los Angeles':'US','Taipei':'TW','Tokyo':'JP','Seoul':'KR','Hong Kong':'HK','Singapore':'SG'}[c]||'CN');
+  const auto=()=>{const i=intl(from.input.value)!==intl(to.input.value);arr.input.value=i?90:45;air.input.value=i?150:120};
+  from.input.onchange=to.input.onchange=auto;
+  dd.input.onchange=()=>{if(ad.input.value<dd.input.value)ad.input.value=dd.input.value};
+  const err=el('div',{className:'err'}),notes=noteField(d.notes),link=linkField(d.link);name.style.marginBottom='8px';
+  open(el('h2',null,x?'Edit flight':'New flight'),name,el('div',{className:'two'},from,to,dd,dt,ad,at,r1,air,arr,r2),notes,link,err,
+    el('div',{className:'row'},btn('Save',()=>{if(!dd.input.value||!ad.input.value||!dt.input.value||!at.input.value)return err.textContent='Fill in both dates and times.';
+      const f=from.input.value,t=to.input.value,n=v=>Math.max(0,Math.min(600,+v.input.value||0));
+      trySave({id:x?x.id:newId(),type:'flight',title:name.input.value.trim()||'Flight '+f+' → '+t,from:f,to:t,date:dd.input.value,start:dt.input.value,endDate:ad.input.value,end:at.input.value,ride1:n(r1),airport:n(air),arrival:n(arr),ride2:n(r2),rideTo:x&&x.to===t&&x.rideTo?x.rideTo:'Travel to hotel',arriveTitle:x&&x.to===t&&x.arriveTitle||'',notes:notes.input.value.trim(),link:safeUrl(link.input.value),partNotes:x&&x.partNotes||{},updated:Date.now()},err)},'go'),btn('Cancel',close)));
+}
+function cityForm(key,city){
+  const c=field('City shown under '+colName(key),{value:city,placeholder:'City'});
+  const save=async v=>{close();if(!db||!ready)return toast('Not saved: storage is not ready.');try{const r=db.doc('cities/'+key);v?await r.set({city:v}):await r.delete()}catch(e){toast('Not saved. Try again.')}};
+  open(el('h2',null,'City'),c,el('div',{className:'row'},btn('Save',()=>save(c.input.value.trim()),'go'),btn('Automatic',()=>save('')),btn('Cancel',close)));
+}
+$('#banner').onclick=report;
+$('#add').onclick=()=>eventForm(null);
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const left=scroll.scrollLeft/(colW||baseW());view=+b.dataset.v;colW=0;render();scroll.scrollLeft=left*baseW()});
+// pinch to zoom
+let pinch=null;
+const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+scroll.addEventListener('touchstart',e=>{if(e.touches.length===2)pinch={d:dist(e.touches),w:colW||baseW(),h:hourH,x:scroll.scrollLeft/(colW||baseW()),y:scroll.scrollTop/hourH}},{passive:true});
+let raf=0;
+scroll.addEventListener('touchmove',e=>{if(!pinch||e.touches.length!==2)return;e.preventDefault();const k=dist(e.touches)/pinch.d;
+  colW=Math.max(40,Math.min(360,pinch.w*k));hourH=Math.max(26,Math.min(90,pinch.h*Math.sqrt(k)));
+  if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(!pinch)return;render();scroll.scrollLeft=pinch.x*colW;scroll.scrollTop=pinch.y*hourH})},{passive:false});
+scroll.addEventListener('touchend',e=>{if(e.touches.length<2)pinch=null});
+addEventListener('resize',()=>{if(!pinch)render()});
+render();
+// ---- storage: Supabase (tables items and cities, filtered to this calendar) ----
+const SB_URL='https://paoceveubfujyawahdjz.supabase.co',SB_KEY='sb_publishable_m0jyStaTurA9IOI5tMrhIg_6xcvU0VG',CAL='allyson';
+function makeDb(sb){
+  const pk={items:'id',cities:'day'},loaders=[];
+  const reloadAll=()=>loaders.forEach(f=>f());
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)reloadAll()});
+  addEventListener('online',reloadAll);
+  return {
+    doc(path){const i=path.indexOf('/'),t=path.slice(0,i),id=path.slice(i+1);return {
+      async set(data){const row=t==='items'?{calendar:CAL,id,data}:{calendar:CAL,day:id,city:data.city};
+        const {error}=await sb.from(t).upsert(row);if(error)throw error},
+      async delete(){const {error}=await sb.from(t).delete().eq('calendar',CAL).eq(pk[t],id);if(error)throw error}}},
+    collection(t){return {onSnapshot(cb,fail){
+      let timer,seq=0;
+      const load=async()=>{const n=++seq;const {data,error}=await sb.from(t).select('*').eq('calendar',CAL);
+        if(n!==seq)return;if(error)return fail(error);
+        cb({docs:data.map(r=>({id:r[pk[t]],data:()=>t==='items'?r.data:{city:r.city}}))})};
+      const soon=()=>{clearTimeout(timer);timer=setTimeout(load,150)};
+      loaders.push(load);
+      sb.channel('live-'+t+'-'+CAL).on('postgres_changes',{event:'*',schema:'public',table:t},soon)
+        .subscribe(s=>{if(s==='SUBSCRIBED')soon()});
+      load();
+    }}}
+  };
+}
+(async()=>{
+  const gate=$('#signin'),err=$('#signerr'),em=$('#em'),code=$('#code');
+  if(!window.supabase){toast('Could not load sign-in. Check your connection and reload the page.');return}
+  const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+  const hashErr=new URLSearchParams(location.hash.slice(1)).get('error_description');
+  let started=false;
+  const begin=()=>{
+    if(started)return;started=true;gate.style.display='none';$('#out').style.display='';
+    db=makeDb(sb);
+    const fail=()=>toast('Could not load your calendar. Reload the page to try again.');
+    let firstLoad=true;
+    db.collection('items').onSnapshot(s=>{items=s.docs.map(d=>({...d.data(),id:d.id}));ready=true;render();if(firstLoad&&!items.length)toast('Nothing on this calendar for your email.');firstLoad=false},fail);
+    db.collection('cities').onSnapshot(s=>{over={};s.docs.forEach(d=>over[d.id]=d.data().city);render()},fail);
+  };
+  const showGate=()=>{gate.style.display='flex';if(hashErr)err.textContent='That sign-in link did not work ('+hashErr.replace(/\+/g,' ')+'). Ask for a new one.';setTimeout(()=>em.focus(),50)};
+  sb.auth.onAuthStateChange((ev,session)=>{if(session)setTimeout(begin,0);else if(ev==='SIGNED_OUT'&&started)location.reload()});
+  const {data:{session}}=await sb.auth.getSession();
+  if(session)begin();else showGate();
+  const sent=on=>{gate.querySelector('.ask').style.display=on?'none':'';gate.querySelector('.sent').style.display=on?'block':'none'};
+  $('#signform').onsubmit=async e=>{
+    e.preventDefault();err.textContent='';
+    const email=em.value.trim().toLowerCase();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return err.textContent='Enter a valid email.';
+    const b=$('#send');b.disabled=true;
+    const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:location.origin+location.pathname}});
+    b.disabled=false;
+    if(error){err.textContent=/signup|not allowed|not found/i.test(error.message)?'This email is not on the trip list.':/rate|seconds/i.test(error.message)?'Too many emails just now. Wait a minute and try again.':'Could not send the email: '+error.message;return}
+    $('#sentmsg').textContent='Check '+email+' (and spam). Tap the link in the email on this device.';sent(true);
+  };
+  $('#verify').onclick=async()=>{
+    err.textContent='';const token=code.value.replace(/\s/g,'');if(!token)return err.textContent='Type the code from the email.';
+    const b=$('#verify');b.disabled=true;
+    const {error}=await sb.auth.verifyOtp({email:em.value.trim().toLowerCase(),token,type:'email'});
+    b.disabled=false;if(error)err.textContent='That code did not work. Ask for a new email.';
+  };
+  $('#again').onclick=()=>{sent(false);err.textContent='';code.value=''};
+  $('#out').onclick=async()=>{await sb.auth.signOut();location.reload()};
+})();
+})();
+</script>
+</body>
+</html>
