@@ -18,11 +18,13 @@ header h1{font-size:17px;margin:0 auto 0 0}
 #banner{display:none;margin:0 8px 6px;text-align:left;background:#FFF0C2;border-color:#B08900;min-height:36px;padding:6px 10px}
 #banner.bad{background:#FFD6D6;border-color:#A11}
 #scroll{flex:1;min-height:0;overflow:auto;background:#fff;overscroll-behavior:contain}
+#grid{min-height:100%;display:flex;flex-direction:column}
+#cal{flex:1;display:flex;flex-direction:column}
 .wk,.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
-.wk{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid #C9CCD4}
+.wk{flex:none;position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid #C9CCD4}
 .wk div{padding:6px 2px;text-align:center;font-size:12px;font-weight:600;color:#545A69}
-.week{border-bottom:1px solid #E4E6EB}
-.cell{min-width:0;min-height:120px;border-left:1px solid #E4E6EB;padding:3px 3px 8px;cursor:copy;display:flex;flex-direction:column;gap:2px}
+.week{flex:1 0 auto;border-bottom:1px solid #E4E6EB}
+.cell{min-width:0;min-height:230px;border-left:1px solid #E4E6EB;padding:3px 3px 8px;cursor:copy;display:flex;flex-direction:column;gap:2px}
 .cell:first-child{border-left:0}
 .cell.out{background:#F3F3F0;cursor:default}
 .cell.drop{background:#E8EFFF;outline:2px solid #1F4FBF;outline-offset:-2px}
@@ -37,8 +39,9 @@ header h1{font-size:17px;margin:0 auto 0 0}
 #ghost{position:fixed;z-index:9;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.35);outline:2px solid #16181D;width:160px}
 .flight{background:#1F4FBF;color:#fff}.airport{background:#9DB6F0;color:#0B1F55}.transit{background:#DEE1E8;color:#262B3A}.arrive{background:#F6C6D8;color:#4A0E24}.food{background:#FFD9A8;color:#4A2A00}.sight{background:#BDE7D8;color:#06382A}.rest{background:#DCD3F7;color:#2A1C66}
 .sl{display:block;width:100%;height:auto;text-align:left;margin-top:6px;padding:8px 10px;border-left:6px solid #16181D}
+@media(min-width:1000px){.chip{font-size:13px;line-height:17px;padding:2px 6px}.dn b{font-size:17px}.dn span{font-size:12px}.land{font-size:12px}.wk div{font-size:13px;padding:8px 2px}.cell{padding:6px 6px 10px;gap:3px;min-height:260px}}
 @media(max-width:640px){
-  .cell{min-height:84px;padding:2px 2px 6px;gap:2px}
+  .cell{min-height:110px;padding:2px 2px 6px;gap:2px}
   .dn b{font-size:13px}.dn span{font-size:9px}
   .chip{height:7px;padding:0;border-radius:2px;font-size:0;pointer-events:none}
   .chip i{display:none}
